@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hoppenings – Get the App</title>
+
+  <!-- iOS Smart App Banner -->
+  <!-- Replace app-argument with your universal link (if you have one). -->
+  <meta name="apple-itunes-app" content="app-id=6749239343, app-argument=https://hoppenings.app/launch">
+
+  <!-- Social sharing -->
+  <meta property="og:title" content="Hoppenings – The Best Times Start With A Tap" />
+  <meta property="og:description" content="Find brewery events near you. Download on iOS or Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourdomain.com/" />
+  <meta property="og:image" content="https://yourdomain.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root { --bg1:#5F2627; --bg2:#FF9B01; }
+    html,body { height:100%; margin:0; }
+    body {
+      display:flex; align-items:center; justify-content:center; 
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:#fff; background: radial-gradient(120% 120% at 0% 0%, var(--bg1) 0%, #7c3a2f 40%, var(--bg2) 100%);
+      text-align:center; padding:24px;
+    }
+    .card {
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.25);
+      border-radius: 20px; padding: 28px; max-width: 560px; width:100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    h1 { margin: 0 0 8px; font-weight: 800; letter-spacing: .2px; }
+    p { margin: 0 0 20px; opacity:.95; }
+    .buttons { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+    .store {
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px; 
+      border-radius:14px; background:#000; color:#fff; text-decoration:none; 
+      font-weight:600; border:1px solid rgba(255,255,255,.15);
+    }
+    .note { margin-top:14px; font-size:12px; opacity:.8; }
+  </style>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      if (params.get("no-redirect") === "1") return; // allow manual testing
+
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      // Replace with your actual store URLs
+      const iosUrl = "https://apps.apple.com/app/id6749239343";
+      const androidUrl = "https://play.google.com/store/apps/details?id=com.breweryevents.app";
+
+      const isAndroid = /android/i.test(ua);
+      const isIOS = /iphone|ipad|ipod/i.test(ua);
+
+      // Only auto-redirect on mobile to be polite to desktop users
+      if (isAndroid) { window.location.replace(androidUrl); }
+      else if (isIOS) { window.location.replace(iosUrl); }
+    })();
+  </script>
+</head>
+<body>
+  <main class="card">
+    <h1>Hoppenings</h1>
+    <p>The best times start with a tap. Get the app:</p>
+    <div class="buttons">
+      <a class="store" href="https://apps.apple.com/app/id6749239343" aria-label="Download on the App Store">
+         App Store
+      </a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.breweryevents.app" aria-label="Get it on Google Play">
+        ▶ Google Play
+      </a>
+    </div>
+    <div class="note">On mobile you’ll be sent to the right store automatically. Add <code>?no-redirect=1</code> to test this page.</div>
+  </main>
+</body>
+</html>
